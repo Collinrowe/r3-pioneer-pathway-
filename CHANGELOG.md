@@ -45,6 +45,17 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-07 — v104: curriculum you can customize, a real teaching lesson for students, and the redesign goes live
+This brings the live app from v66 up to v104. It includes everything built in the Nov 25–Dec 1 sessions that had never been published.
+- **The redesign (v67–v101):** the newspaper-style "Morning Edition" Today page, "Work to Review" (renamed from Review Queue), and the rest of the refreshed look. The old separate "Planner" screen is gone. Scheduling lives in the Calendar.
+- **Customize a student's course (v102):** on any course page, type a topic (for example "World War I and the rise of Nazi Germany") and R3 writes a full unit for that student's grade. "Start here" on any unit lets a mid-year joiner begin wherever you choose. Earlier units move to the end of the course, nothing is marked complete, and the planner reschedules that subject from today. Deleting a unit or lesson now also removes it from the planner.
+- **Guided student lesson (v103):** the old wall of text is replaced with a short lesson the student taps through. It has an opening question, 3–4 short teaching cards (each with read-aloud, a simple visual, and tap-to-define words), a check question after each card that re-explains the idea another way on a wrong answer, a "Your turn" task that fits the subject, and a recap. Quiz and worksheets unlock after the recap. Work to Review shows how many checks the student got right on the first try and where they got stuck. Unfinished old-style lessons rebuild in the new format the next time a student opens them.
+- **Kept the account fix (v65):** the redesign track had been built without the 2026-11-10 sign-up and Forgot Password fix. It was carried over unchanged, so nothing regresses.
+- **Version shown in the app:** the sidebar now reads "The Rowe Family · v104", so any device can be checked at a glance.
+- The installed desktop app (Claude artifact "Pioneer Pathway") was updated to the same v104 at the same time.
+Tested before shipping in a real browser: course customization, start-here rescheduling, the full guided lesson flow, and sign-in code checked (all inline scripts validated).
+**Surface:** Parent/Teacher app + Student portal · **Lane:** UI/UX (+ Technical for the account fix carry-over)
+
 ### 2026-11-10 — Fixed: new sign-ups and password resets, and a real "Forgot password" option
 Real, urgent fix — a new user signing up got a confirmation email whose link pointed at `localhost`, a developer-only address that could never work for a real visitor ("localhost refused to connect"). Root cause: the account system's confirmation/reset emails were built from one single saved address in its settings, left on its default test value instead of the real site.
 Fixed two ways, so this can't happen again the same way: (1) that saved address has been corrected to point at the real site; (2) more importantly, sign-up and password-reset emails no longer depend on that single saved address at all — the app now tells each email exactly where to send the person back to, based on wherever they actually are when they sign up. That also means this keeps working correctly if ever tested from a private preview link instead of the real site.
