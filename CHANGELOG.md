@@ -45,6 +45,13 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-17 — v117: new "Who's learning today?" screen that follows the time of day (plus v105–v116 catch-up)
+**What changed (v117):** The screen where a child taps their name to log in is no longer a small white box on a black page. It now fills the whole screen with a scene that changes through the day: an orange sunrise in the morning, blue sky and green hills in the afternoon, a pink sunset in the evening, and a starry night sky after 9pm. The greeting changes to match ("Good morning!", "Good afternoon!", "Good evening!", "Hello, night owls!"). Each child gets a big round face button with a ring showing how much of today's work is done (for example "2/5") and what's up next. A verse of the day that matches the time of day sits at the bottom. The PIN-entry step now uses the same scene. Headline font is now Fraunces.
+**Why:** The old screen felt remedial. Kids should be excited to log in, and the screen now shows them their day at a glance.
+**Catch-up, v105–v116 (built locally Dec 7–16, never pushed or logged until now):** in-lesson practice games (Lightning Round, matching, put-in-order, sorting, fill-the-gap), a points and rewards card for students, a new student top bar, an in-app setup guide, and building curriculum units from a book's chapters. These are listed from the code itself because no notes were kept at the time.
+**Surface:** Student app (inside Parent/Teacher app) · **Lane:** UI/UX
+
+
 ### 2026-12-07 — v104: curriculum you can customize, a real teaching lesson for students, and the redesign goes live
 This brings the live app from v66 up to v104. It includes everything built in the Nov 25–Dec 1 sessions that had never been published.
 - **The redesign (v67–v101):** the newspaper-style "Morning Edition" Today page, "Work to Review" (renamed from Review Queue), and the rest of the refreshed look. The old separate "Planner" screen is gone. Scheduling lives in the Calendar.
