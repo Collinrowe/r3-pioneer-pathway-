@@ -45,6 +45,16 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-17 — v119: The lesson screen matches the trail
+**What changed:** The screen a kid sees after tapping a lesson now matches the trail look instead of the old plain white boxes. The top bar takes on the subject's color (brown for Math, teal for Reading and so on) and has a "Today's trail" back button, the subject name in the new serif font, the kid's points and a log-out button. The lesson title is big and bold, the Learn / Play / Practice / Quiz steps are chunkier, and the current step, progress bar, buttons and highlighted words all use the subject's color. The side panels have proper headings with no emoji. "Need more help?" is now "Stuck? Try these," with plain links, and the rewards card is the same dark "Treasure" box as on the home screen. How lessons, games, worksheets and quizzes work is unchanged; this is look only.
+**Why:** To finish making the student side feel like one designed app, from login to lesson.
+**Surface:** Student app (inside Parent/Teacher app) · **Lane:** UI/UX
+
+### 2026-12-17 — v118: Student Today becomes "Today's trail"
+**What changed:** The kid's home screen after logging in was a set of plain pastel boxes with emoji. It now matches the new login screen. The top has the same time-of-day sky (morning, afternoon, evening, night) with a big greeting, the kid's points and an "Up next" card with a progress ring and a "Let's go" button. Today's lessons are numbered stops on a winding trail that ends at a "Free time" flag. Finished stops get a check mark, and the next one says "Start here" or "You are here." All subjects sit on a bookshelf as colored book spines, and points and rewards live in a dark "Treasure" box that shows progress toward the next reward the teacher set up. Emoji icons are replaced with simple line drawings. On a phone the trail turns into a list going down the page. Tapping a stop or a book opens that subject, the same as before.
+**Why:** The old screen looked remedial and generic. Now a kid can see their whole day at a glance, and it feels like one app with the login screen.
+**Surface:** Student app (inside Parent/Teacher app) · **Lane:** UI/UX
+
 ### 2026-12-17 — v117: new "Who's learning today?" screen that follows the time of day (plus v105–v116 catch-up)
 **What changed (v117):** The screen where a child taps their name to log in is no longer a small white box on a black page. It now fills the whole screen with a scene that changes through the day: an orange sunrise in the morning, blue sky and green hills in the afternoon, a pink sunset in the evening, and a starry night sky after 9pm. The greeting changes to match ("Good morning!", "Good afternoon!", "Good evening!", "Hello, night owls!"). Each child gets a big round face button with a ring showing how much of today's work is done (for example "2/5") and what's up next. A verse of the day that matches the time of day sits at the bottom. The PIN-entry step now uses the same scene. Headline font is now Fraunces.
 **Why:** The old screen felt remedial. Kids should be excited to log in, and the screen now shows them their day at a glance.
