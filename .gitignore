@@ -2,3 +2,13 @@
 node_modules/
 .DS_Store
 deploy-*.zip
+
+# Numbered snapshot copies — history lives in git on app.html
+app-v*-edition.html
+app-v*-desktop-index.html
+app-v*-review-queue.html
+backups/
+Claude outputs/
+
+# Local dev tool, not part of the app
+floating-agent/
