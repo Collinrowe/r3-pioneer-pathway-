@@ -45,6 +45,16 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-22 — v122: A fun PIN screen for students
+**What changed:** After a child taps their face, the PIN step is no longer a plain white box. It is now part of the same sky scene as the login screen. A curly merle puppy (black, grey, tan and white, based on a photo Collin sent), wearing a bandana in that child's color, covers his eyes while they type ("I'm not peeking!"), cheers when the PIN is right, and looks worried when it's wrong. The number keys are big colored stepping stones. Each number entered lights up a picture that matches the time of day: suns in the morning, flowers in the afternoon, lanterns in the evening, stars at night. After a correct PIN there is a pause of just under a second so the child sees the cheer. The Teacher PIN pop-up from v120 uses the same puppy and keys. (v121 was a local draft with a fox instead of the puppy; never shipped.) PINs and how they are checked are unchanged.
+**Why:** the PIN step was drab and didn't fit the student theme around it.
+**Surface:** Student app (inside Parent/Teacher app) · **Lane:** UI/UX
+
+### 2026-12-21 — v120: "Are you caught up?" check + teacher PIN to skip ahead
+When a student taps a lesson on today's trail but earlier lessons in that subject aren't finished, the app no longer silently opens the older lesson. It now asks "Are you caught up in Math?" and lists the unfinished earlier lessons. The student can either do the earliest unfinished lesson first or ask their teacher, who enters a 4-digit Teacher PIN to let them skip ahead to the tapped lesson. The approval is remembered for that lesson, so the student isn't asked again. Skipped lessons are not marked done; they stay on the parent's list. A parent sets or changes the Teacher PIN with a new "Teacher PIN" button on the Family page. Lessons that are already next in order now open directly from the trail.
+**Why:** tapping "Line Symmetry" opened "Multi-digit Addition" because the calendar had moved ahead of course progress. That was confusing, especially in the test setup where lessons weren't finished on schedule.
+**Surface:** Parent/Teacher app + Student portal (inside app.html) · **Lane:** UI/UX
+
 ### 2026-12-17 — v119: The lesson screen matches the trail
 **What changed:** The screen a kid sees after tapping a lesson now matches the trail look instead of the old plain white boxes. The top bar takes on the subject's color (brown for Math, teal for Reading and so on) and has a "Today's trail" back button, the subject name in the new serif font, the kid's points and a log-out button. The lesson title is big and bold, the Learn / Play / Practice / Quiz steps are chunkier, and the current step, progress bar, buttons and highlighted words all use the subject's color. The side panels have proper headings with no emoji. "Need more help?" is now "Stuck? Try these," with plain links, and the rewards card is the same dark "Treasure" box as on the home screen. How lessons, games, worksheets and quizzes work is unchanged; this is look only.
 **Why:** To finish making the student side feel like one designed app, from login to lesson.
