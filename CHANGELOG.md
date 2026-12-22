@@ -45,6 +45,22 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-22 — v125: Six new ways to learn, and a lock on the AI connection
+**What changed for students:**
+- **Warm-up (smart review).** Any lesson check, practice question or lesson quiz question a child misses comes back 2, 7 and 21 days later as a short warm-up on Today's trail (up to five a day). A miss starts that question's schedule over. No AI.
+- **Hands-on cards.** New lessons can include something to move: a number line, fraction bar, put-in-order, sorting, a US or world map, or a picture to label. The AI picks the tool; the app checks the answer. Lessons already built keep their old cards.
+- **Endless practice.** Five questions at a time with up to three hints. The level moves up or down with how the child does. In math, the app works out the arithmetic itself and throws away any AI question whose answer key is wrong.
+- **Teach the Puppy.** The child explains the lesson to a confused puppy, who asks questions until the big ideas are covered.
+- **Snap your work.** A photo of paper work comes back with the first tricky spot pointed out and a hint, never the answer.
+- **Step into the Story.** A short scene with a made-up person from the lesson's world. Never a real person, and never a voice for God, Jesus, a prophet or a saint. Ends with a list of the real facts used. Not shown for math, PE or book-based lessons.
+- **Quiet reminders.** The puppy gives one tip a day on Today's trail, starting with things that child has never tried. After a lesson, one activity is marked "Try this next," and it points to practice if they missed questions. The paper-work card mentions they can snap a photo.
+**What changed for parents:** Work to Review has "See their work" and a "New from your kids" section with puppy talks, stories and photos. If a child writes something worrying, that item goes to the top with a note. The AI never grades or marks anything done. Photos are deleted once a parent marks the work seen or approves the lesson. Each activity has a per-lesson limit to control cost.
+**Behind the scenes:** the AI connection now answers only signed-in families, limits how fast one account can use it, and runs on Claude Sonnet 5.6 and Haiku 5.5 with room to think. Before this, anyone who found the address could run up the bill. The "Sign out" button is hidden on student screens, where it was covering "Log out" and "Parent view."
+**AI usage warning:** the server adds up the real cost of every AI request each month. When the total across all families reaches $10, and at each further $10, the account that pays the bill sees a small note on the parent screens. It is a warning only; nothing is switched off. Counting starts with this version. The desktop app is not counted because it runs on Collin's Claude plan.
+**Database:** the account database had paused itself from low use (free plan), which blocked sign-in on the live site. Turned back on 2026-12-22.
+**Tested:** full student day and parent review in a browser at iPad, phone and laptop sizes with stand-in AI replies; answer checking, review dates and the connection lock tested directly. Real AI replies not yet tested.
+**Surface:** Student app + Parent/Teacher app (inside app.html) · **Lane:** UI/UX (+ Technical for the connection lock)
+
 ### 2026-12-22 — v122: A fun PIN screen for students
 **What changed:** After a child taps their face, the PIN step is no longer a plain white box. It is now part of the same sky scene as the login screen. A curly merle puppy (black, grey, tan and white, based on a photo Collin sent), wearing a bandana in that child's color, covers his eyes while they type ("I'm not peeking!"), cheers when the PIN is right, and looks worried when it's wrong. The number keys are big colored stepping stones. Each number entered lights up a picture that matches the time of day: suns in the morning, flowers in the afternoon, lanterns in the evening, stars at night. After a correct PIN there is a pause of just under a second so the child sees the cheer. The Teacher PIN pop-up from v120 uses the same puppy and keys. (v121 was a local draft with a fox instead of the puppy; never shipped.) PINs and how they are checked are unchanged.
 **Why:** the PIN step was drab and didn't fit the student theme around it.
