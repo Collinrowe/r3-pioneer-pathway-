@@ -45,6 +45,12 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-22 — v126: Worksheets that read well on a computer and print the same way
+**What changed:** The on-screen worksheet was locked to a phone-width column, and the printed one was a separate, plainer layout. Both now use one page design. On a computer it looks like a full sheet of paper with larger text; on a phone it still fits the screen. Reading passages sit in their own box, multiple-choice options are listed A to D instead of running together, short math problems sit in two columns with room to work, and written answers get ruled lines. Text is larger for K-2. Printing sends only the worksheet, keeps each question whole on a page, and includes any answers already typed. Old saved worksheets are cleaned up the same way when opened.
+**Fixed:** students no longer see the answer key when they print. Parents can choose to print the key on its own page. Checking is fairer: "4" now matches "4 feet" and "0.8" matches "4/5," and written answers are left for the teacher instead of being marked wrong for wording.
+**Tested:** all four worksheet types on laptop and phone and as Letter-size PDFs, plus the full path from inside a lesson in both the live and desktop versions.
+**Surface:** Student app + Parent/Teacher app · **Lane:** UI/UX
+
 ### 2026-12-22 — v125: Six new ways to learn, and a lock on the AI connection
 **What changed for students:**
 - **Warm-up (smart review).** Any lesson check, practice question or lesson quiz question a child misses comes back 2, 7 and 21 days later as a short warm-up on Today's trail (up to five a day). A miss starts that question's schedule over. No AI.
