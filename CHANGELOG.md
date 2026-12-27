@@ -45,6 +45,24 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-26 — v129: Safer saving, backups, a locked student side and no Rowe details
+**What changed for saving:** every change now triggers a save, including attendance dates, calendar, budget, compliance and college records, which used to wait for some other change. If the internet drops, work stays on the device and the app keeps retrying by itself. If two devices are open, their changes are combined instead of the last one erasing the other. If the account can't be reached on a new device, the app says so instead of showing (and then saving) a sample family over real work. Each family's work is kept separate on a shared computer.
+**New in Settings, under Your data:** Download my data, Restore from a backup, and a one-step safety copy that can undo a restore. "Reset to sample data" is now "Start over."
+**Student side:** leaving it needs the parent PIN (the same PIN as Teacher PIN), even after a refresh. The first time, the app asks a parent to choose one. A student's "Log out" returns to the student picker, not the parent side. A child with no PIN can now get in. "Forgot PIN" signs out, so it takes the account password.
+**Login:** the two special links that skipped login no longer work on the live site. Signing out removes the family's records from that device after they are saved. The sign-in code is built into the app instead of loaded from another site.
+**Family details:** "Heather Rowe," "The Rowe Family" and the girls' sample profiles are gone from the app; saved family data is not touched. The default state is North Carolina. Made-up budget expenses no longer appear.
+**Tested:** 44 browser checks and 7 change-combining checks, all passing, against a stand-in server. Not yet tested with a real login on the live site, or on an iPad.
+**Where it is live:** the live website, signed off by Collin 2026-12-26. This also brings the live site the v128 lesson retry screen, which had been desktop only. The desktop app is still on v128 and does not have these changes yet.
+**Surface:** Parent/Teacher app + Student app · **Lane:** Technical
+
+### 2026-12-25 — v128: Lessons that fail say why, and can be retried (desktop app only)
+**Why:** on 2026-12-25 student lessons stopped loading in the desktop app. Every failure showed the same dead-end message, so the cause could not be seen.
+**What changed:** when a lesson can't be built, the student sees "This lesson isn't ready yet" with a Try again button. Below it, a note for a grown-up gives the reason and a short code. If a lesson comes back incomplete, the app quietly asks once more. It now waits up to 150 seconds for a lesson instead of 75.
+**Not fixed by this alone:** whatever is making Claude turn the requests away. This version shows what that is.
+**Tested:** in a test copy with real saved data and simulated replies: normal lesson, no permission, no connection, incomplete lesson, and a lesson that works on the second try.
+**Where it is live:** desktop app only, signed off by Collin 2026-12-25. The live website is still on v127.
+**Surface:** Student app · **Lane:** Technical
+
 ### 2026-12-22 — v127: Pictures and drawing on worksheets, and parents can see finished worksheets
 **What changed:** New worksheets can include pictures: fraction bars and circles, number lines, arrays, groups of objects, clocks, coins, place-value blocks, labeled shapes, bar charts, timelines, maps, numbered science diagrams and small topic pictures. The AI picks the picture and its numbers; the app checks them and draws it, so no picture-generating service is used. If a picture disagrees with the answer key (a clock showing the wrong time, for example), that question is dropped. Some questions are now "draw it" boxes: students draw on screen with a finger or mouse, or on paper. Older fraction and multiplication sheets get picture clues on the first four problems only, so the student finishes without help.
 **Fixed:** parents could never see what a child typed on a worksheet, only the score, even though the app said the teacher would look. Finished worksheets now appear in Work to Review with the child's answers and drawings. Worksheets finished before this version are not listed there. Clock times and amounts like "63 cents" are now checked properly.
