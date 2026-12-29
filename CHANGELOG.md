@@ -9,6 +9,14 @@ This is the one authoritative record of what's shipped, when, and why. Every ent
 
 ## Draft / in review
 
+### 2026-12-26 — v130 (draft, not live): Review alerts on the parent's devices
+**What changes:** Settings gets a "Review alerts" section. A parent turns it on once on each laptop, iPad or iPhone. When a student finishes a lesson, a worksheet or an activity on another device, those devices get an alert with the child's name and the lesson. Tapping it opens Work to Review. Half-finished activities stay quiet unless one has a note for the parent. If the student is offline, the alert goes out once they reconnect (within 12 hours). Signing out turns alerts off on that device.
+**On iPhone and iPad:** the app must first be added to the Home Screen and opened from that icon. This is Apple's rule. The Settings screen shows the steps.
+**Limits:** works on the website version only, not the desktop app. The device the student is using does not alert itself.
+**Needed to go live:** one new private list of devices in the database, and a pair of alert keys on the server.
+**Tested:** 9 server checks and 15 browser checks, all passing, against a stand-in server. Not yet tested as a real alert on a real Mac, iPad or iPhone.
+**Surface:** Parent/Teacher app + Student app · **Lane:** Technical
+
 ### 2026-08-24 — Full status report (printable)
 A complete, thorough status report covering everything done, connected-but-not-live, and still open — including the stalled MailerLite connection and the unfixed waitlist-capture problem. Built as a printable document matching the site's real brand, same pattern as the compliance checklist. Saved at `research/status-report-2026-08-24.html`.
 **Surface:** N/A (internal) · **Lane:** N/A (internal)
@@ -44,6 +52,56 @@ Connected the new, properly-organized rewrite to the same account system the liv
 ---
 
 ## Shipped
+
+### 2026-12-29 — v135: Smoother motion, a planner that works by touch, and the website caught up
+**Why:** Collin wants the app to feel more polished, and the website was behind the desktop app. The day planner's drag only listened for a mouse, so it could not be expected to work on an iPad.
+**Day planner:** lessons can be moved and resized with a mouse, finger or pencil. On a touch screen, hold a lesson for a moment and then drag; a quick swipe still scrolls. The dragged lesson lifts and glides between half-hour slots. The resize edge is larger on touch screens.
+**Today and Work to Review:** a checked-off lesson glides to the bottom of today's list. Approved or returned work slides away and the list closes up. A double-tap on Approve counts once.
+**Numbers:** the Today ledger, progress rings, budget totals and student points roll to their new value.
+**Consistency:** eight animation curves are now two, one for the parent side and one springier one for the student side. Five duplicate spinners are now one. Library topics open smoothly. Devices set to reduce motion skip the movement.
+**Website only:** also gets themes and books (v132, v133) and the lesson recovery fix (v131).
+**Not included:** review alerts (v130), which still need a database change, server keys and testing on real devices.
+**Added code:** Motion 15.0.3 and NumberFlow 0.6.2 (both MIT), built into the app file, about 65 KB compressed. dnd kit was considered and not used: the planner is a time grid, and its own drag code only needed touch support.
+**Tested:** in a browser, website and desktop builds: Today, double-tap approve, send back, budget, student page, reduced motion, planner by mouse and simulated touch, saving, and the 12 lesson checks. On the website build, a cut-off lesson recovered. A copy of the real saved data opened with all 192 lessons intact. Not tested on a real iPad, a real website login, or with real replies from Claude.
+**Where it is live:** desktop app and website, shipped at Collin's request 2026-12-29.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** UI/UX
+
+### 2026-12-29 — v134: Safer saving, backups and a locked student side (desktop app)
+**Why:** the website got these in v129. The desktop app holds the family's real records and did not have them.
+**Saving:** every change now triggers a save, including attendance, calendar, budget, compliance and college records. If the connection drops, work stays on the device and is sent when it returns; before, a failed load stopped shared saving until the app was reopened. If two devices are open, their changes are combined. If both change the same item, the later save wins. A save cut off halfway can no longer damage the shared copy. A new device that can't reach the shared copy says so instead of showing a sample family.
+**Your data (Settings, by clicking the family name):** Download my data, Restore from a backup, a safety copy that undoes a restore, and Start over (replaces "Reset to sample data").
+**Student side:** leaving it needs the Teacher PIN, even after a restart. A student's Log out returns to the student picker. If no PIN is set, the app asks for one first. A forgotten PIN is reset by asking Claude.
+**Also from v129:** sample names and "Heather Rowe" are gone from the app itself, and North Carolina is the default state. Saved family data is not touched.
+**Different from the website:** no account sign-in, because the desktop app uses its own shared storage.
+**Important:** every device must be on v134. A window still on an older version can overwrite newer work.
+**Tested:** in a browser against a stand-in shared database: 13 saving checks (two devices, cut-off saves, outages, rollback to v133), 14 lock and backup checks, the 12 lesson checks and the book lesson path, all passing. A read-only copy of the real saved data opened with nothing lost. Not tested on the real shared database or an iPad.
+**Where it is live:** desktop app, signed off by Collin 2026-12-29. Family data was backed up first.
+**Surface:** Parent/Teacher app + Student app (desktop) · **Lane:** Technical
+
+### 2026-12-29 — v133: The book they're reading runs through the whole subject (desktop app)
+**Why:** Collin wants a subject's whole curriculum to support the book a child is reading at the time. In v132 a theme only reached the lesson text.
+**What changes:** "Themes" is now "Themes & books." For any subject, a parent types the book, ticks "They're reading this book," and can add the author and the last chapter read. That book then shapes lessons, parent lesson plans, worksheets, endless practice, quizzes, the puppy, stories, and any new course or unit built for that subject. Lessons are told not to reveal anything past the chapter entered, or past the opening if none is given. A plain theme (Space, Sports) now reaches all the same places.
+**Lessons already written:** a lesson the child has not started is rewritten the next time it is opened; one earlier copy is kept. A lesson with any work on it is left alone. If the rewrite fails, the old lesson opens as before.
+**What stays the same:** lesson titles, skills, order, schedule and grades. Quiz and worksheet questions are told to test the skill, never memory of the plot. Existing book units keep their own chapter-by-chapter rules.
+**Teacher PIN:** if one is set, it is needed to open Themes & books.
+**Limits:** existing worksheets are not rewritten. Worksheets made from the yearly topic map do not use the book. Nothing checks plot details against the actual book. Does not bring v129 to the desktop app.
+**Tested:** in a browser with a sample family and stand-in Claude replies: PIN, saving, rewriting, fallback, work left alone, and the book reaching lessons, worksheets, practice, both quiz types and the puppy. The parent plan, story, new-unit and new-course requests were edited but not run. The 12 lesson checks pass. Not tested with real replies from Claude.
+**Where it is live:** desktop app only, signed off by Collin 2026-12-29. The live website is still on v129, without themes, books or the v131 lesson fix.
+**Surface:** Student app + Parent/Teacher app (desktop) · **Lane:** UI/UX
+
+### 2026-12-29 — v132: Subject themes (desktop app)
+**What changes:** a Themes button on the "Who's learning today?" screen. Pick a theme for any subject, per child (Space, Animals, Sports or anything typed in), and new lessons use it for examples, word problems and the Your turn task. The skill, facts and difficulty stay the same. Built with the orb on 2026-12-29 as v130; renumbered because v130 is the review-alerts draft and v131 is the lesson fix, which this version includes.
+**Limits:** lessons already built keep their old text. Themes apply to lessons only, not worksheets, practice or quizzes. The button is not behind the Teacher PIN, so a student can change themes. This does not bring v129 (safer saving, backups, student lock) to the desktop app.
+**Tested:** in a browser with a sample family and stand-in Claude replies: set a theme, it survives a restart, and the math lesson request carries it. The 12 lesson checks from v131 also pass. Not yet tested with a real lesson from Claude.
+**Where it is live:** desktop app only, signed off by Collin 2026-12-29. The live website is still on v129 and does not have themes or the v131 lesson fix.
+**Surface:** Student app + Parent/Teacher app (desktop) · **Lane:** UI/UX
+
+### 2026-12-29 — v131: Broken lessons recover (desktop app only)
+**Why:** on 2026-12-29 a student's math lesson failed twice, at least 10 minutes apart, with "code: garbled." The desktop app reused a broken answer for 5 minutes, ignored Claude's "cut short" flag, and gave the same code for three different problems. Which one hit her lesson is not known yet.
+**What changes:** every try asks Claude for a new lesson. A retry, automatic or by button, asks for a shorter lesson. Small formatting slips are repaired instead of failing the lesson. Lessons use plain text for math, and Claude is asked to spend less time thinking, as on the website. The grown-up note now says cut_short, dropped or bad_format, with details.
+**Tested:** 12 checks with simulated replies, all passing. Not yet tested with a real lesson from Claude.
+**Where it is live:** desktop app only, signed off by Collin 2026-12-29. The live website is still on v129. The next desktop build must carry this fix forward.
+**Surface:** Student app (desktop) · **Lane:** Technical
 
 ### 2026-12-26 — v129: Safer saving, backups, a locked student side and no Rowe details
 **What changed for saving:** every change now triggers a save, including attendance dates, calendar, budget, compliance and college records, which used to wait for some other change. If the internet drops, work stays on the device and the app keeps retrying by itself. If two devices are open, their changes are combined instead of the last one erasing the other. If the account can't be reached on a new device, the app says so instead of showing (and then saving) a sample family over real work. Each family's work is kept separate on a shared computer.
