@@ -53,6 +53,16 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-30 — v143: Book covers in the Library
+**Why:** Collin wants covers on the book cards. The cards only had a colored strip with an emoji.
+**What changes:** each of the 75 cards now shows a book cover at the top. The descriptions, tags, search and the Read Free, Listen and Buy buttons are unchanged.
+**Where covers come from:** 73 are real covers shown straight from Open Library, a free library site that lets other sites show its covers. Each was picked by hand and checked against its title. The page credits Open Library with a link. No family information is sent.
+**No picture:** if a cover cannot load, the card shows a cover the app draws itself, with the title and author. Two books always use the drawn cover because no correct one was found: Story of the World Vol. 1 and CK-12 Earth Science.
+**Limits:** the desktop app is expected to show the drawn covers, because it blocks pictures from other sites. Some covers show a different edition from the one behind the Read Free link. The covers belong to their publishers.
+**Tested:** website and desktop builds in a browser with sample data and stand-in pictures: 68 checks on both looks, with pictures loading and blocked, at phone, tablet and computer widths. All 73 real covers were loaded and looked at in Chrome. Not tested on a real iPad or in the real desktop app.
+**Where it is live:** website and desktop app, signed off by Collin 2026-12-30. Family data was backed up before the desktop update.
+**Surface:** Parent/Teacher app (desktop and website) · **Lane:** UI/UX
+
 ### 2026-12-30 — v142: Camera banner matches the page
 **Why:** the dark brown "Grade paper work" banner sat above the page title and clashed with the light newspaper look.
 **What changes:** on the parent's main page it is now a slim row under the title, with the page's own headline font, thin lines and square outlined button. Work to Review gets the same style. Classic view gets a white card like the others there. The wording and what the button does are unchanged.
