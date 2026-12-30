@@ -53,6 +53,18 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-30 — v141: Help videos play inside the lesson
+**Why:** the "Stuck? Try these" links sent students out to YouTube, and getting back to the lesson was causing problems.
+**What changes:** the three YouTube links on the student lesson page become one "Watch a video" button. It opens a popup that plays a video about that lesson, with up to two more to choose from. "Back to lesson" closes it. When the video ends, the app shows its own finish screen instead of YouTube's suggestions. Links inside the player that open YouTube are blocked.
+**Where videos come from:** the app searches YouTube, keeps only channels already on the Resources page plus Saddleback Kids (added for Religion, approved by Collin 2026-12-30), checks each video with YouTube, and AI picks the best fit for the lesson and study level. CrashCourse and HISTORY are held back until grade 6. Through grade 5, SciShow Kids is searched first for Science and Saddleback Kids first for Religion. The choice is saved on the lesson, so each lesson is searched once. No child names are sent.
+**Cost:** estimated at 2 to 3 cents per lesson, the first time a video is opened. It counts toward the monthly AI usage warning.
+**Limits:** website only. The Claude desktop app blocks video players from other sites, so it keeps the old links. Spanish has no approved channel yet (the one on the Resources page no longer exists), and Music, PE and other subjects have none, so those lessons say no video was found. YouTube may show ads.
+**Also shipped:** one new server file (`videos.mts`).
+**Tested:** 16 browser checks and 10 server checks with stand-in replies. The real YouTube player was tested in Chrome on the live site's address: it plays, reports the end, and "Watch on YouTube" opened nothing. Not yet tested: the live video search from the server, a real iPad, or the desktop build.
+**Before shipping:** the website database had been paused (Supabase free plan) and was turned back on 2026-12-30. Website family data was copied to `backups.app_state_before_v141` in the database and verified identical.
+**Where it is live:** website only, signed off by Collin 2026-12-30.
+**Surface:** Student app (website) · **Lane:** UI/UX
+
 ### 2026-12-30 — v140: School year checklist on the Family page
 **Why:** Collin wants one easy checklist for setting up the school, meeting state requirements and building a productive year.
 **What changes:** a checklist card at the top of the Family page shows progress and the next step. It opens six sections: Start your school, State requirements, Know each student, Plan the year, Keep it going, and Finish the year. Each step says why it matters and has a button to the right page in the app or on the state's website.
