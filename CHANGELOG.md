@@ -53,6 +53,19 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-29 — v136: Game library on the student page
+**Why:** Collin wants a library of learning games on the student page, matched to each student's level, starting with fourth grade. Word Garden is Heather's game, rebuilt inside the app.
+**What changes:** the student's Today page gets a Game library with three games. Word Garden: 90 words and 21 word roots. Star Math: 69 skills across grades 3 to 6, 27 of them grade 4, with new numbers every time. Map Explorer: 50 states with capitals and clues, continents, oceans, 24 map words and 42 countries. Three right answers master an item, and it blooms, lights up or is colored in.
+**Level:** follows the student's grade. Math opens the next grade once 80% of the current one is mastered. World countries open at grade 5 or after 25 states. Students outside grades 3 to 6 do not see the library unless a parent picks a level.
+**Points:** 10 for each newly mastered item, once. Repeating easy questions earns nothing.
+**Parents:** the Rewards window shows progress and sets the level and when games are open (any time, after today's lessons, or off).
+**What stays the same:** lessons, grades, mastery and the in-lesson games. No AI is used. Progress saves with the family's data, so it follows the student between devices.
+**Limits:** progress from Heather's own Word Garden does not carry over. Spelling bee shows only where the device has a reading voice.
+**Added code:** map shapes from us-atlas and world-atlas (ISC license), about 150 KB. The full license notices for these and for Motion and NumberFlow (v135) are now inside the app file.
+**Tested:** in a browser on website and desktop builds with a copy of the real saved data and stand-in storage: every game type, saving, points paid once, the timed round, parent settings and phone width. 207,000 generated math questions checked for repeated or broken choices; 78,000 of them recalculated separately. Not tested on a real iPad or the real shared database; the spelling bee was not tested.
+**Where it is live:** desktop app and website, signed off by Collin 2026-12-29. Family data was backed up first.
+**Surface:** Student app + Parent/Teacher app (desktop and website) · **Lane:** UI/UX
+
 ### 2026-12-29 — v135: Smoother motion, a planner that works by touch, and the website caught up
 **Why:** Collin wants the app to feel more polished, and the website was behind the desktop app. The day planner's drag only listened for a mouse, so it could not be expected to work on an iPad.
 **Day planner:** lessons can be moved and resized with a mouse, finger or pencil. On a touch screen, hold a lesson for a moment and then drag; a quick swipe still scrolls. The dragged lesson lifts and glides between half-hour slots. The resize edge is larger on touch screens.
