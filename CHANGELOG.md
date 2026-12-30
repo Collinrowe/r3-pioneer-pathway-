@@ -57,10 +57,10 @@ Connected the new, properly-organized rewrite to the same account system the liv
 **Why:** the dark brown "Grade paper work" banner sat above the page title and clashed with the light newspaper look.
 **What changes:** on the parent's main page it is now a slim row under the title, with the page's own headline font, thin lines and square outlined button. Work to Review gets the same style. Classic view gets a white card like the others there. The wording and what the button does are unchanged.
 **Also:** on screens 1300 pixels wide or less, the top row sits a little lower so the Sign out button does not cover the student circles.
-**Tested:** website version in a browser with sample data: both looks at phone, tablet and computer widths, and the button still opens and closes the camera. Not tested on a real iPad or in the desktop build.
+**Tested:** website version in a browser with sample data: both looks at phone, tablet and computer widths, and the button still opens and closes the camera. The desktop build was tested the same way with a copy of the real saved data: both looks, the button, and the lesson page; opening it changed nothing in the data but the version number. Not tested on a real iPad.
 **Known, not changed:** Classic view scrolls sideways at tablet width (768 pixels). It did before this change too.
-**Where it is live:** website only, signed off by Collin 2026-12-30.
-**Surface:** Parent/Teacher app (website) · **Lane:** UI/UX
+**Where it is live:** website and desktop app, signed off by Collin 2026-12-30. Family data was backed up before the desktop update. On the desktop the button opens the grading screen, but the camera itself works on the website only. The desktop build now also contains v141; its lesson page keeps the old video links, as planned.
+**Surface:** Parent/Teacher app (desktop and website) · **Lane:** UI/UX
 
 ### 2026-12-30 — v141: Help videos play inside the lesson
 **Why:** the "Stuck? Try these" links sent students out to YouTube, and getting back to the lesson was causing problems.
