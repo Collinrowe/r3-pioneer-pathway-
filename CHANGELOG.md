@@ -53,6 +53,17 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-29 — v137: Rewards tab and prize store
+**Why:** Collin wants students to earn tangible rewards, such as gift cards, for performance, run by the parent from its own tab. Until now points came only from games and practice, and finished lessons paid nothing.
+**Parents:** a new Rewards tab. Turn the prize store on for each student. Add, edit or remove rewards, add or subtract points with a reason, set a monthly dollar limit, and approve or decline prize requests. The Game library settings moved here from the Rewards window, and the Rewards button on the Family page now opens this tab.
+**Students:** the Treasure box shows points to spend and how to earn more. The prize store shows each reward and how far away it is. Asking for one holds the points until the parent decides. Declined or cancelled requests return them.
+**Earning:** 10 points when a parent approves a lesson in Work to Review, 10 more if its quiz was passed on the first try, 50 for finishing a unit. Games and practice are limited to 50 a week. 100 points is about $1. Points already earned carry over.
+**Buying:** the app never spends money. The parent buys the gift card and marks it given. No gift card codes are stored.
+**Limits:** lessons checked off anywhere other than Work to Review pay nothing. Quizzes passed before this version do not get the first-try bonus. The old list of unlock-at rewards can no longer be edited; any not yet given become prizes when the store is turned on. The monthly limit warns but does not block. With the store off, points work as before.
+**Tested:** in a browser on website and desktop builds with a copy of the real saved data and stand-in storage: earning, double taps, holds, refunds, the limit, two devices approving the same lesson, pausing, and phone width. First-try quizzes were tested on the website build with stand-in quiz questions. Not tested on a real iPad, the real shared database or a website login.
+**Where it is live:** desktop app and website, signed off by Collin 2026-12-29. Family data was backed up first.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** UI/UX
+
 ### 2026-12-29 — v136: Game library on the student page
 **Why:** Collin wants a library of learning games on the student page, matched to each student's level, starting with fourth grade. Word Garden is Heather's game, rebuilt inside the app.
 **What changes:** the student's Today page gets a Game library with three games. Word Garden: 90 words and 21 word roots. Star Math: 69 skills across grades 3 to 6, 27 of them grade 4, with new numbers every time. Map Explorer: 50 states with capitals and clues, continents, oceans, 24 map words and 42 countries. Three right answers master an item, and it blooms, lights up or is colored in.
