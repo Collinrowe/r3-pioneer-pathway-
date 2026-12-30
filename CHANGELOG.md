@@ -53,6 +53,47 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2026-12-30 — v140: School year checklist on the Family page
+**Why:** Collin wants one easy checklist for setting up the school, meeting state requirements and building a productive year.
+**What changes:** a checklist card at the top of the Family page shows progress and the next step. It opens six sections: Start your school, State requirements, Know each student, Plan the year, Keep it going, and Finish the year. Each step says why it matters and has a button to the right page in the app or on the state's website.
+**What ticks itself:** Teacher PIN, student profiles, levels, AI plans, courses, calendar, this month's AI summary, an empty review list, and a yearly test that covers what North Carolina asks for. A parent ticks the rest. Yearly steps reset July 1, weekly ones on Monday, monthly ones on the 1st.
+**Correction:** the Compliance page told North Carolina families to file every year with the local school district by August 1. The state's rule is one notice, filed once, with the Division of Non-Public Education, at least 5 business days before starting, and none accepted in May or June. The list of tested subjects also wrongly included geography, history and health. Both are fixed.
+**Limits:** only North Carolina was checked against the state's website. Other states show the app's older summaries with a warning to confirm them.
+**Includes:** everything in v138 (recap, tests, study levels) and v139 (camera grading).
+**Tested:** in a browser on website and desktop builds with a copy of the real saved data: ticking, undoing, saving, every button, the July 1 and Monday resets, another state, and phone width. All v138 checks were run again on this combined version. For v139, only opening the camera and its buttons were rechecked here; its full filmed-page tests were run on the v139 build, not on this one. Not tested on a real iPad or the real shared database.
+**Where it is live:** desktop app and website, shipped together as v140, signed off by Collin 2026-12-30. Family data was backed up first.
+**Surface:** Parent/Teacher app (desktop and website) · **Lane:** UI/UX
+
+### 2026-12-30 — v139: Grade paper work with the live camera
+**Why:** the photo feature worked, but getting pages in was slow: one photo at a time, inside each lesson, picked as a file, and the score typed in by hand.
+**Live camera:** "Open the camera" on Today and in Work to Review. Hold up a page and the app takes the picture by itself when the page is still, then waits for the next page. There is no file to choose. Children and subjects can be mixed.
+**Page codes:** every worksheet printed from the app now has a small code in the corner that tells the app the child, lesson and answer key. Worksheets printed before this version have no code. A second sheet with no code joins the worksheet shown just before it.
+**Marking on the picture:** green checks, red circles around mistakes with the right answer beside them, and a typed explanation of each mistake that the parent can edit.
+**Who decides the grade:** where there is an answer key, the app's own rules mark the page and the AI is never shown the key. Written answers and pages with no code get AI suggestions, labeled that way. If the handwriting is unclear, or the AI disagrees with the key, the page can't be saved until a parent picks. Nothing reaches the Grade Book until a parent approves it.
+**After approving:** the grade is filed, the marked page can be reopened or printed, and the student sees "Your marked page is back" on Today's trail. A tick box also approves the lesson; it starts ticked only if the child had already submitted it.
+**Snap your work (student):** now uses the same live camera and circles the spots to look at again. Still no answers and no score.
+**Limits:** needs a browser with a camera; it may be blocked in the installed desktop app and the Claude phone app. Pages not yet approved are lost if the window is closed (it warns first). Pictures are kept for the newest 8 marked pages per child; the notes stay for the newest 60.
+**Tested:** in a browser on website and desktop builds with a filmed page as the camera and stand-in AI replies: 16 checks on each build, plus 14 more on the website build. Not tested with real handwriting, real AI replies, a real iPad or phone, or the shared database.
+**Builds on:** the v138 draft, so v138 goes live with it or before it.
+**Where it is live:** desktop app and website, shipped together as v140, signed off by Collin 2026-12-30. Family data was backed up first. The camera works on the website only; the desktop app does not allow cameras.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** Technical + UI/UX
+
+### 2026-12-30 — v138: Learning recap and tests that shape lessons
+**Why:** Collin wants to look back on how each student's curriculum was designed, and wants test results to raise or lower each student's study level. Until now a new AI plan erased the old one, and saved test scores and AI plan advice never reached the AI that writes lessons.
+**Learning recap (Family page):** each student gets a recap page. It has an AI summary written on request, how each subject is set up now and why, and a dated history of AI summaries, AI plans, test results used, and units added, swapped or moved.
+**Tests (same page):** lists outside tests for the student's grade: Math Mammoth (free, printed), MAP Growth, California Achievement Test, Iowa E Online and ALEKS. A parent can put a test on the student's page with a link, a day and a note. The student opens it there and taps "I finished," and the Family page shows scores are needed.
+**Scores:** AI can copy them from a PDF or photo, or a parent types them. Plain rules suggest the level: below the 25th percentile is one grade lower, 75th or higher is one grade higher. The parent can change it and nothing is used until they save.
+**Study levels:** each subject now has its own grade level, so math can be taught at Grade 3 while reading is at Grade 5. The parent can set it by hand.
+**Free level check:** 12 questions in Math, Reading, Writing, Science or History: 4 a grade below, 4 at the current level, 4 a grade above. AI writes them, a second AI pass answers them without the key, and any disagreement is dropped. The app scores it: 3 of 4 passes a grade. It suggests one grade up or down at most and can be retaken with new questions.
+**Daily work counts too:** after five lesson quizzes at one level, 4 or 5 passed on the first try suggests moving up, and 0 or 1 suggests moving down. The parent approves every move, and each one is kept in the history.
+**Effect on lessons:** the approved level and skills go into new lessons, parent lesson plans, lesson worksheets, practice, quizzes, new units and new courses. The AI plan's advice, strengths and teaching notes now go in too. A lesson not started yet is rewritten the next time it opens. For each skill to work on, the parent can start a matching unit now or add one.
+**What stays the same:** passing scores and mastery rules. Units only move when a parent confirms.
+**Also fixed:** the last button on the Family card was cut off.
+**Limits:** the tests are bought and taken on the companies' own sites; scores do not come back by themselves. Worksheets and plans made from the yearly topic map do not use the level, and the topic list itself stays at the enrolled grade. The level check is not a national test. Plans replaced before this version cannot be recovered. Theme changes are not listed as their own history entries.
+**Tested:** in a browser on website and desktop builds with a copy of the real saved data and stand-in AI replies: 36 checks, 9 on lesson rewriting and saving, 26 on study levels, and the v137 rewards checks on the website build, all passing. Not tested with a real score report, real AI replies, a real iPad or the real shared database.
+**Where it is live:** desktop app and website, shipped together as v140, signed off by Collin 2026-12-30. Family data was backed up first.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** Technical + UI/UX
+
 ### 2026-12-29 — v137: Rewards tab and prize store
 **Why:** Collin wants students to earn tangible rewards, such as gift cards, for performance, run by the parent from its own tab. Until now points came only from games and practice, and finished lessons paid nothing.
 **Parents:** a new Rewards tab. Turn the prize store on for each student. Add, edit or remove rewards, add or subtract points with a reason, set a monthly dollar limit, and approve or decline prize requests. The Game library settings moved here from the Rewards window, and the Rewards button on the Family page now opens this tab.
