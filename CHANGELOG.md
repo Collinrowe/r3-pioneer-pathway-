@@ -53,6 +53,34 @@ Connected the new, properly-organized rewrite to the same account system the liv
 
 ## Shipped
 
+### 2027-01-02 — v146: Full-year courses for 4th grade
+**Why:** the built-in courses had 24 lessons per subject. Math ran out in about five weeks.
+**What changes:** 4th grade gets a 36-week course in all eight subjects: 744 lessons plus review, check and sharing days, 936 school-day slots in all. Lessons are still written by AI when they are opened. Other grades keep the short courses for now.
+**New 4th graders:** get the full year automatically, from "Add student" or first-time setup.
+**Children already using the app:** nothing switches by itself. A "Switch to full-year courses" button on the Family card lists each subject. Finished lessons, lessons with worksheets, and the family's own units stay. Grades don't change. The Sacraments and The Saints stay, at the end of Religion. Lessons not yet started are set aside, and "Undo" brings them back in any subject until the child starts a full-year lesson in it.
+**Starting point:** after switching, the app asks where the child should start. The placement quiz now samples four units across the whole year instead of the first four.
+**Includes:** everything in v145 (joining mid-year, Records grades, lessons for a second child). The two ship together.
+**Limits:** new families get a Bible overview without sacraments or saints; that is waiting on a decision. Heather has not reviewed the outlines. A family on a light daily schedule will need more than 36 weeks. One full-year child adds about 500 KB of saved data, so three or more on one device needs a storage check.
+**AI cost:** not measured. The website's usage table has no entries yet. Estimate for writing every lesson once: about $25 to $35 per child per year at the prices set in the server file. Quizzes, worksheets and grading are extra. The desktop app uses the family's own Claude plan.
+**Tested:** in a browser with a made-up family: 63 checks on the website build and 62 on the desktop build. On a copy of the current family data, backed up 2027-01-02: 7 checks on each build, covering switching all eight subjects, keeping work, grades and dates, and undoing. All passing. Not tested with real AI lessons or quiz questions, the live shared database, or a real iPad.
+**Builds on:** v143. The desktop build does not include the v144 covers.
+**Where it is live:** website and desktop app, signed off by Collin 2027-01-02. Family data was backed up first: the desktop records to `backups/family-data-before-v146.json`, and the website records to `backups.app_state_before_v146` in the database.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** Technical + UI/UX
+
+### 2027-01-02 — v145 (shipped inside v146): Joining mid-year, and Records grades from real scores
+**Why:** a child who joins partway through the year had to start at the first unit. "Start here" only moved earlier units to the end of the course. The Records grade was the percent of lessons finished, so a child partway through the year could show an F.
+**Joining mid-year:** after adding a student, and at the end of first-time setup from about mid-September through May, the app asks if the child is starting fresh or joining mid-year. One screen lists every subject with a suggested unit based on the date. The parent can change any of them or open the placement quiz, which only sets the unit here and is not filed as a grade. "Joining mid-year" is also a button on each Family card.
+**Covered before R3:** earlier units leave the schedule, progress, grades and the student's page. They show in gray on the course page with "Bring back," and in their own list on Records. They are never marked complete. Lessons the child already finished or handed in are always kept.
+**Course page:** "Start here" now offers "Skip earlier units" as well as moving them to the end. Any waiting unit can be marked "Already covered."
+**Records grades:** the grade is now the average of the scores in the Grade Book, with a dash when nothing is graded. The grade export matches, and lists covered units.
+**Also fixed:** a student added after setup got no lessons and no calendar. Calendar "Rebuild" no longer plans a new student's lessons before the day they joined.
+**Limits:** the built-in courses are 4 units of 6 lessons. A February joiner who skips two units has 12 lessons left per subject, about two and a half weeks of Math. The screen shows the date each subject runs out. The year topic map still lists skipped topics.
+**Known, not changed:** the Compliance overview's "Avg Lesson Mastery" and its overall score still use percent of lessons finished.
+**Tested:** in a browser with a made-up family dated February 1: 45 checks on the website build and 44 on the desktop build, all passing. Not tested with real AI quiz questions, the real shared database, a real iPad, or a copy of the family's own saved data.
+**Builds on:** v143. The desktop build does not include the v144 covers.
+**Where it is live:** website and desktop app, as part of v146.
+**Surface:** Parent/Teacher app + Student app (desktop and website) · **Lane:** Technical + UI/UX
+
 ### 2026-12-30 — v143: Book covers in the Library
 **Why:** Collin wants covers on the book cards. The cards only had a colored strip with an emoji.
 **What changes:** each of the 75 cards now shows a book cover at the top. The descriptions, tags, search and the Read Free, Listen and Buy buttons are unchanged.
